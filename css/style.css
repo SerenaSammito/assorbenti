@@ -17,12 +17,12 @@
   /* testi del footer */
   --grigio-chiaro:#F1F1F1;
 
-  --font-base:    "Josefin Sans", sans-serif;
+  --font-base:    "Jost", sans-serif;
   --font-corsivo: "Times New Roman", Times, serif;
   --font-logo:    Baskerville, "Baskerville Old Face", "Libre Baskerville", Georgia, serif;
 
-  --margine:       clamp(32px, 10.9vw, 210px);
-  --margine-testa: clamp(16px, 4.5vw, 87px);
+  --margine:       clamp(24px, calc(12.5vw - 26px), 210px);
+  --margine-testa: clamp(24px, 4.5vw, 87px);
   --ombra:         0 4px 6px rgba(0, 0, 0, 0.25);
 }
 
@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-base);
   font-weight: 400;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.4;
   color: var(--nero);
   background: var(--rosa-sfondo);
@@ -63,6 +63,8 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   background: var(--viola);
   color: var(--bianco);
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 10px;
   justify-content: space-between;
   align-items: center;
   padding-top: 16px;
@@ -77,10 +79,10 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   font-size: 30px;
   line-height: 1;
 }
-.nav { display: flex; gap: 48px; }
+.nav { display: flex; gap: clamp(10px, 4.4vw, 48px); margin-left: auto; }
 .nav-item { position: relative; }
 .nav-item > a,
-.menu-titolo { font-size: clamp(15px, 1.6vw, 20px); white-space: nowrap; }
+.menu-titolo { font-size: clamp(16px, 1.6vw, 20px); white-space: nowrap; }
 
 .dropdown {
   display: none;
@@ -99,7 +101,7 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
 .dropdown a {
   display: block;
   padding: 9px 20px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--nero);
 }
@@ -108,7 +110,6 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   color: var(--viola);
   text-decoration: none;
 }
-
 .menu-toggle {
   position: absolute;
   opacity: 0;
@@ -151,20 +152,18 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   max-width: 900px;
 }
 .mascotte { width: 340px; flex-shrink: 0; }
-
 .sezione { padding-top: 150px; padding-bottom: 150px; }
 .sezione h2 { font-size: 45px; margin-bottom: 40px; }
 .sezione h2 em { color: var(--viola); }
-
 .cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
   gap: 32px;
+  justify-content: space-between;
+  grid-template-columns: repeat(var(--col, 1), minmax(0, var(--max, 1fr)));
 }
+.sezione-tradizionali,
+.sezione-eco { container-type: inline-size; }
 .card {
-  flex: 1 1 240px;
-  max-width: 300px;
   display: flex;
   flex-direction: column;
   padding: 18px;
@@ -173,7 +172,7 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
 }
 .tag {
   align-self: flex-start;
-  font-size: 11px;
+  font-size: 14px;
   padding: 4px 14px;
   border-radius: 999px;
 }
@@ -185,10 +184,10 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   margin: 12px 0 20px;
 }
 .card-img img { max-height: 100%; width: auto; object-fit: contain; }
-.card h3 { font-size: 13px; margin-bottom: 6px; }
+.card h3 { font-size: 18px; margin-bottom: 6px; }
 .card p {
   flex-grow: 1;
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.35;
   margin-bottom: 16px;
 }
@@ -196,7 +195,7 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: 14px;
   padding: 8px 16px;
   border-radius: 999px;
   box-shadow: var(--ombra);
@@ -228,15 +227,16 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   gap: 8px;
   min-height: 88px;
   background: var(--lilla);
-  font-size: 14px;
+  font-size: 17px;
   padding: 16px 32px;
   border-radius: 999px;
   transition: transform 0.15s ease;
 }
+
 .footer {
   background: var(--viola);
   color: var(--grigio-chiaro);
-  font-size: 11px;
+  font-size: 14px;
   padding-top: 40px;
   padding-bottom: 20px;
 }
@@ -247,9 +247,9 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
 }
 .footer-top > * { min-width: 0; }
 .footer .logo { font-size: 30px; color: var(--bianco); }
-.citazione { font-size: 11px; margin: 12px 0 16px; max-width: 460px; }
+.citazione { font-size: 14px; margin: 12px 0 16px; max-width: 460px; }
 .footer-links li { margin-bottom: 4px; }
-.footer-col h4 { font-size: 11px; margin-bottom: 12px; }
+.footer-col h4 { font-size: 15px; margin-bottom: 12px; }
 .footer-col li { margin-bottom: 10px; }
 .footer-col a:hover,
 .footer-links a:hover { text-decoration: underline; }
@@ -261,12 +261,11 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   margin-top: 40px;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.5);
-  font-size: 11px;
+  font-size: 14px;
 }
 .legal a { margin: 0 6px; text-transform: uppercase; }
 
 @media (max-width: 1100px) {
-  .nav { gap: 20px; }
   .hero { flex-direction: column; align-items: stretch; padding-top: 60px; padding-bottom: 40px; }
   .hero-testo { display: contents; }
   .hero h1 { font-size: 49px; order: 1; }
@@ -279,12 +278,18 @@ em { font-family: var(--font-corsivo); font-style: italic; font-weight: 400; }
   .footer-top > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
-  .header { flex-direction: column; gap: 8px; }
+  .header { flex-direction: column; align-items: center; gap: 8px; }
+  .nav { margin-left: 0; justify-content: center; }
   .logo, .footer .logo { font-size: 22px; }
-  .nav { gap: 12px; }
+  .nav-item { position: static; }
+  .dropdown { left: var(--margine-testa); right: var(--margine-testa); transform: none; width: auto; min-width: 0; top: calc(100% + 8px); }
   .nav-item > a,
-  .menu-titolo { font-size: 15px; }
+  .menu-titolo { font-size: clamp(14px, 4vw, 16px); }
   .hero h1 { font-size: 35px; }
   .faq { grid-template-columns: 1fr; }
   .footer-top { gap: 16px; }
 }
+@container (min-width: 512px)  { .cards { --col: 2; } }
+@container (min-width: 784px)  { .cards { --col: 3; --max: 300px; } }
+@container (min-width: 1056px) { .cards { --col: 4; } }
+@container (max-width: 511px)  { .card-img { height: clamp(220px, 52vw, 290px); } }

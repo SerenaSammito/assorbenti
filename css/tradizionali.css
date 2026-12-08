@@ -47,7 +47,7 @@
   position: relative;
   padding-left: 48px;
   margin-bottom: 36px;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.35;
 }
 .timeline li:last-child { margin-bottom: 0; }
@@ -76,7 +76,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: center;
-  padding-left: clamp(0px, 9.9vw, 190px);
 }
 .strati li {
   display: grid;
@@ -84,7 +83,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 28px;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.35;
 }
 .strati li:last-child { margin-bottom: 0; }
@@ -105,7 +104,7 @@
   border-right: 2px solid var(--nero);
   transform: rotate(45deg);
 }
-.funzionamento > img { margin-left: -60px; width: 100%; max-width: 380px; height: auto; }
+.funzionamento > img { margin-left: -60px; width: 100%; max-width: 480px; height: auto; }
 
 
 .riquadri { display: grid; gap: 24px; }
@@ -127,8 +126,8 @@
   height: 200px;
   object-fit: contain;
 }
-.riquadro p { font-size: 15px; line-height: 1.5; }
-.riquadri.tre .riquadro p { font-size: 13px; }
+.riquadro p { font-size: 17px; line-height: 1.5; }
+.riquadri.tre .riquadro p { font-size: 16px; }
 
 .livelli {
   display: flex;
@@ -153,7 +152,7 @@
   object-fit: contain;
   margin-bottom: 28px;
 }
-.livello p { font-size: 12px; line-height: 1.5; }
+.livello p { font-size: 16px; line-height: 1.5; }
 
 .gocce { display: flex; gap: 9px; margin-bottom: 12px; }
 .gocce span {
@@ -176,7 +175,7 @@
   padding: 48px 56px;
 }
 .costi h2 { margin-bottom: 24px; }
-.costi p  { font-size: 13px; line-height: 1.6; margin-top: 20px; }
+.costi p  { font-size: 16px; line-height: 1.6; margin-top: 20px; }
 
 .euro {
   position: absolute;
@@ -222,7 +221,7 @@
   gap: 40px;
 }
 .tabu-testo { flex: 0 1 700px; }
-.tabu-testo p { font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+.tabu-testo p { font-size: 17px; line-height: 1.7; margin-bottom: 24px; }
 .tabu-testo p:last-child { margin-bottom: 0; }
 .tabu > img {
   width: 200px;
@@ -235,7 +234,7 @@ main > .sezione:last-child { padding-bottom: 100px; }
 
 @media (max-width: 1100px) {
   .sezione { padding-top: 32px; padding-bottom: 32px; }
-    main > .sezione:last-child { padding-bottom: 64px; }
+   main > .sezione:last-child { padding-bottom: 64px; }
   .prodotto-hero { flex-direction: column; }
   .prodotto-testo p:first-of-type { margin-top: 32px; }
   .prodotto-immagine { width: min(100%, 320px); align-self: center; }
@@ -245,12 +244,14 @@ main > .sezione:last-child { padding-bottom: 100px; }
   .hero-tampax .prodotto-immagine img { margin-top: 0; }
 
   .storia { grid-template-columns: 1fr; }
-  .funzionamento { grid-template-columns: 1fr; padding-left: 0; gap: 32px; }
+  .funzionamento { grid-template-columns: 1fr; gap: 32px; }
   .funzionamento > img { margin-left: 0; justify-self: center; }
   .strati li { grid-template-columns: 1fr 80px; }
 
   .riquadri.due,
   .riquadri.tre { grid-template-columns: 1fr; }
+  .livelli { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .livello { width: auto; }
 
   .costi { padding: 72px 24px 32px; }
 
